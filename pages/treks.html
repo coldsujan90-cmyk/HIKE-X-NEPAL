@@ -24,18 +24,19 @@
         </section>
         <section class="section">
             <div class="container">
-                <div class="trek-finder">
+                <form class="trek-finder" data-package-filter data-source="treks" data-target="allTreks" data-count="resultsCount">
                     <h2 id="finderTitle">Find Your Perfect Trek</h2>
                     <div class="finder-grid">
-                        <label>Region<select id="filterRegion"><option value="">All Regions</option></select></label>
-                        <label>Duration<select id="filterDuration"><option value="">Any Duration</option><option value="short">Up to 8 days</option><option value="medium">9-12 days</option><option value="long">13+ days</option></select></label>
-                        <label>Difficulty<select id="filterDifficulty"><option value="">Any Difficulty</option><option>Moderate</option><option>Challenging</option></select></label>
-                        <label>Maximum altitude<select id="filterAltitude"><option value="">Any Altitude</option><option value="4500">Up to 4,500 m</option><option value="5000">Up to 5,000 m</option><option value="5500">Up to 5,500 m</option></select></label>
-                        <label>Budget<select id="filterBudget"><option value="">Any Budget</option><option value="contact">Contact for Price</option></select></label>
-                        <label>Best season<select id="filterSeason"><option value="">Any Season</option><option value="spring">Spring</option><option value="autumn">Autumn</option><option value="monsoon">Monsoon-friendly</option></select></label>
+                        <label>Region<select id="filterRegion" name="region"><option value="">All Regions</option></select></label>
+                        <label>Duration<select id="filterDuration" name="duration"><option value="">Any Duration</option><option value="short">Up to 8 days</option><option value="medium">9-12 days</option><option value="long">13+ days</option></select></label>
+                        <label>Difficulty<select id="filterDifficulty" name="difficulty"><option value="">Any Difficulty</option><option>Moderate</option><option>Challenging</option></select></label>
+                        <label>Maximum altitude<select id="filterAltitude" name="altitude"><option value="">Any Altitude</option><option value="4500">Up to 4,500 m</option><option value="5000">Up to 5,000 m</option><option value="5500">Up to 5,500 m</option></select></label>
+                        <label>Budget<select id="filterBudget" name="price"><option value="">Any Budget</option><option value="contact">Contact for Price</option></select></label>
+                        <label>Best season<select id="filterSeason" name="season"><option value="">Any Season</option><option value="spring">Spring</option><option value="autumn">Autumn</option><option value="monsoon">Monsoon-friendly</option></select></label>
                     </div>
-                    <button class="btn btn-primary" id="findTreksButton" type="button">Find Treks</button>
-                </div>
+                    <button class="btn btn-primary" id="findTreksButton" type="submit">Find Treks</button>
+                </form>
+                <p id="resultsCount" class="results-count"></p>
                 <div class="trek-grid" id="allTreks"></div>
             </div>
         </section>

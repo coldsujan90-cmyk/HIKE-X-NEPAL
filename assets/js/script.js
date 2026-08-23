@@ -677,6 +677,7 @@ function initFilters() {
             const difficulty = data.get("difficulty") || "";
             const season = data.get("season") || "";
             const price = data.get("price") || "";
+            const maxAltitude = data.get("altitude") || "";
             const filtered = source.filter((item) => {
                 const searchable = `${item.title} ${item.destination} ${item.region} ${item.activity} ${item.overview}`.toLowerCase();
                 const durationMatch = !duration || (duration === "short" && item.duration <= 4) || (duration === "medium" && item.duration >= 5 && item.duration <= 10) || (duration === "long" && item.duration >= 11);
@@ -686,7 +687,8 @@ function initFilters() {
                     (!difficulty || item.difficulty === difficulty) &&
                     (!season || item.seasonMonths.includes(season) || item.season.toLowerCase().includes(String(season).toLowerCase())) &&
                     (!price || item.price.toLowerCase().includes(String(price).toLowerCase())) &&
-                    durationMatch;
+                    durationMatch &&
+                    (!maxAltitude || item.altitude <= Number(maxAltitude));
             });
             renderPackages(target, filtered);
             const count = document.getElementById(form.dataset.count || "resultsCount");
